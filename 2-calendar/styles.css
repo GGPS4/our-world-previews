@@ -1,0 +1,45 @@
+@import "../base.css";
+:root { --ink: #0a1540; --deep: #060c26; --paper: #eccf90; --red: #b81f1c; }
+body { background: var(--deep); color: var(--paper); font: 500 1.25rem/1.75rem Archivo, "Arial Narrow", sans-serif; }
+:focus-visible { outline: 3px solid #f28a2e; outline-offset: 3px; }
+h1, h2, .date, .week { font-stretch: 62%; font-weight: 800; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); background: var(--ink); color: var(--paper); font-size: 1.125rem; line-height: 1.5rem; text-align: center; padding: 8px 0; }
+.week .on { color: #ff9b52; }
+
+.month { height: 100svh; min-height: 600px; padding: 24px 48px 48px; display: flex; flex-direction: column; max-width: 1360px; margin: 0 auto; }
+.month header { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 16px; }
+h1 { font-size: 6rem; line-height: 1; word-spacing: .08em; }
+.month > .week { border: 2px solid var(--paper); border-bottom: 0; }
+.grid { flex: 1; min-height: 0; display: grid; grid-template: repeat(5, minmax(0, 1fr)) / repeat(7, minmax(0, 1fr)); gap: 2px; padding: 2px; background: var(--ink); border: 2px solid var(--paper); border-top: 0; color: var(--ink); }
+.cell { background: var(--paper); padding: 4px 12px; font: 800 3rem/1 Archivo; font-stretch: 62%; }
+.cell.red { color: var(--red); }
+.cell { animation: deal .5s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i) * 22ms); }
+@keyframes deal { from { opacity: 0; transform: translateY(-24px) rotate(-4deg); } }
+.grid .cover { grid-area: 1 / 1 / 6 / 4; height: 100%; width: 100%; object-fit: contain; background: var(--deep); min-height: 0; z-index: 1; }
+.grid .cta { grid-area: 3 / 5 / 5 / 8; justify-content: center; background: var(--red); color: #fff3d6; z-index: 1; }
+.order { font: 800 3rem/3rem Archivo; font-stretch: 62%; padding: 12px 32px; background: #fff3d6; color: var(--red); transition: background .2s; }
+.order:hover { background: #fff; color: var(--ink); }
+
+.stack { position: relative; height: calc(100svh + 7 * 80svh + 20svh); }
+.pad { position: sticky; top: 0; height: 100svh; overflow: hidden; perspective: 1400px; }
+.sheet { position: absolute; inset: 0; margin: auto; width: min(688px, calc(100% - 32px)); height: min(720px, calc(100svh - 64px)); background: linear-gradient(#0000 60%, #0a15403d), var(--paper); color: var(--ink); box-shadow: 0 2px 0 #b8995d, 0 24px 64px #0008; transform-origin: 20% 0; will-change: transform; display: flex; flex-direction: column; }
+.sheet p, .sheet h2 { padding: 0 48px; }
+.date { font-size: min(18rem, 34svh); line-height: .95; padding: 16px 44px 8px; }
+.sheet p { font-size: 1.875rem; line-height: 2.5rem; font-weight: 600; }
+.big p { font-size: 3.75rem; line-height: 3.75rem; font-weight: 700; font-stretch: 75%; }
+.title { justify-content: center; background: var(--red); color: #fff3d6; } .title .week { position: absolute; inset: 0 0 auto; }
+.title h2 { font-size: min(8rem, 22vw); line-height: .9; }
+.sheet:nth-child(n+5) .date { color: var(--red); }
+.author h2 { font-size: 3.75rem; line-height: 1; }
+@media (max-width: 800px) {
+  .month { padding: 16px; height: 100svh; min-height: 560px; }
+  .month header { flex-direction: column; gap: 0; padding-bottom: 8px; } h1 { font-size: 4.5rem; } .month header p { font-size: 1.125rem; }
+  .week { font-size: .875rem; line-height: 1.25rem; padding: 4px 0; }
+  .grid { grid-template-rows: repeat(6, minmax(0, 1fr)); } .cell { font-size: 1.5rem; padding: 4px; }
+  .grid .cover { grid-area: 1 / 2 / 5 / 7; } .grid .cta { grid-area: 5 / 1 / 7 / 8; } .order { font-size: 2.25rem; line-height: 2.5rem; }
+  .sheet p, .sheet h2 { padding: 0 24px; } .date { padding: 8px 20px; font-size: min(13rem, 28svh); }
+  .sheet p { font-size: 1.25rem; line-height: 1.75rem; } .big p { font-size: 2.25rem; line-height: 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cell { animation: none; } .stack { height: auto; } .pad { position: static; height: auto; padding: 32px 0; } .sheet { position: relative; height: auto; padding-bottom: 48px; margin: 0 auto 24px; transform: none !important; } .title { padding: 96px 0; }
+}
