@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Our World: site versions</title>
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%}body{height:100dvh;display:flex;flex-direction:column;background:#000;font:500 14px/20px system-ui,sans-serif}
+iframe{flex:1;width:100%;border:0;min-height:0}
+nav{display:flex;gap:4px;padding:8px;background:#1f1f1f;justify-content:center}
+button,nav a{border:0;border-radius:6px;padding:8px 12px;min-height:40px;background:none;color:#d6d6d6;font:inherit;cursor:pointer}
+nav a{display:flex;align-items:center;text-decoration:none;color:#f3d9a0;margin-right:16px}button:hover,nav a:hover{background:#313131}button[aria-pressed=true]{background:#f3d9a0;color:#14100a}button:focus-visible,nav a:focus-visible{outline:2px solid #f28a2e;outline-offset:1px}
+@media(max-width:560px){nav{gap:2px;padding:6px}button{flex:1;padding:6px 4px}nav a{margin-right:4px;padding:6px 8px}button span{display:none}}
+</style></head><body>
+<iframe title="Site version"></iframe>
+<nav aria-label="Versions"><a href="index.html">All versions</a><button data-v="1-night" aria-label="Version 1: Night to fire">1<span>. Night to fire</span></button><button data-v="2-calendar" aria-label="Version 2: Torn calendar">2<span>. Torn calendar</span></button><button data-v="3-horizon" aria-label="Version 3: Into the horizon">3<span>. Into the horizon</span></button><button data-v="4-perfect" aria-label="Version 4: Too perfect">4<span>. Too perfect</span></button></nav>
+<script>
+var f=document.querySelector('iframe'),b=[].slice.call(document.querySelectorAll('button'));
+function go(v){if(!b.some(function(x){return x.dataset.v===v}))v='1-night';b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===v)});f.contentWindow.location.replace(v+'/index.html');history.replaceState(null,'','#'+v)}
+b.forEach(function(x){x.onclick=function(){go(x.dataset.v)}});go(location.hash.slice(1));
+</script></body></html>
