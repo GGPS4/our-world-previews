@@ -1,6 +1,6 @@
 (function () {
   var cv = document.querySelector("canvas"), g = cv.getContext("2d"), fly = document.querySelector(".fly");
-  var gate = document.querySelector(".gate"), cover = gate.querySelector(".cover"), cta = gate.querySelector(".cta");
+  var gate = document.querySelector(".gate"), title = gate.querySelector("h1"), foot = gate.querySelector(".foot");
   var beats = [].slice.call(document.querySelectorAll(".beat")), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var W, H, D, sun0, stars = [], last = -1;
   var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
@@ -11,9 +11,20 @@
 
   function size() {
     D = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D;
-    var t = cover.style.transform; cover.style.transform = "none";
-    var r = cover.getBoundingClientRect(); sun0 = r.top + r.height * .4525; cover.style.transform = t; last = -1;
+    sun0 = H * .56; last = -1;
   }
+  // the moon: gold with soft blue seas, painted once
+  var moon = (function () {
+    var n = 640, c = document.createElement("canvas"), x = c.getContext("2d"), im, i, j; c.width = c.height = n; im = x.createImageData(n, n);
+    var smooth = function (u, v) { var a = Math.floor(u), b = Math.floor(v), f = u - a, k = v - b; f = f * f * (3 - 2 * f); k = k * k * (3 - 2 * k);
+      return (hash(a, b) * (1 - f) + hash(a + 1, b) * f) * (1 - k) + (hash(a, b + 1) * (1 - f) + hash(a + 1, b + 1) * f) * k; };
+    for (j = 0; j < n; j++) for (i = 0; i < n; i++) {
+      var dx = i / n * 2 - 1, dy = j / n * 2 - 1, d = Math.sqrt(dx * dx + dy * dy), o = (j * n + i) * 4; if (d > 1) continue;
+      var v = smooth(i / 105 + 9, j / 105 + 4) * .5 + smooth(i / 46, j / 46 + 30) * .3 + smooth(i / 20, j / 20) * .2, sea = ease(.46, .58, v) * .8 * (1 - ease(.8, .98, d)), g2 = .93 + smooth(i / 34 + 50, j / 34) * .1;
+      im.data[o] = (252 + (62 - 252) * sea) * g2; im.data[o + 1] = (214 + (112 - 214) * sea) * g2; im.data[o + 2] = (128 + (140 - 128) * sea) * g2; im.data[o + 3] = 255 * clamp((1 - d) * n / 3);
+    }
+    x.putImageData(im, 0, 0); return c;
+  })();
   // one jagged cloud, drawn inward from the screen edge
   function cloud(side, y, w, h, a, b, push) {
     g.save(); g.translate(side > 0 ? W + push : -push, y); g.scale(-side * w, h);
@@ -31,11 +42,16 @@
     g.fillStyle = "#fff3d6";
     stars.forEach(function (p) { g.globalAlpha = (1 - burn) * (.35 + .65 * p[2]) * (1 - p[1] * .7); g.fillRect(p[0] * W, p[1] * hor * .8, 1 + p[2] * 1.2, 1 + p[2] * 1.2); });
     g.globalAlpha = 1;
-    var push = ease(.1, 2.2, q) * W * .12, cw = Math.max(W * .34, 170), ch = H * .12;
+    var R = Math.min(W * .26, H * .31), my = -R * (.586 + ease(.1, 1.3, q) * .5), halo = g.createRadialGradient(cx, my, R * .9, cx, my, R * 1.7);
+    halo.addColorStop(0, "rgba(120,170,230,.42)"); halo.addColorStop(1, "rgba(60,110,200,0)");
+    g.globalAlpha = 1 - burn * .85; g.fillStyle = halo; g.fillRect(cx - R * 2, 0, R * 4, R * 1.4); g.drawImage(moon, cx - R, my - R, R * 2, R * 2); g.globalAlpha = 1;
+    // clouds in the cover's four rows, parting as you fly in
+    var push = ease(.1, 2.2, q) * W * .09, ch = H * .1, tall = W < H; // narrow clouds beside the title on phones
     var red = mix([206, 32, 36], [90, 14, 8], burn), org = mix([245, 130, 44], [200, 62, 18], burn), blu = mix([42, 122, 156], [70, 16, 10], burn), gld = mix([244, 200, 116], [226, 92, 26], burn);
-    cloud(-1, hor * .16, cw * 1.05, ch, blu, gld, push); cloud(1, hor * .1, cw, ch, blu, gld, push * 1.2);
-    cloud(-1, hor * .5, cw * .85, ch * .9, red, org, push * 1.5); cloud(1, hor * .42, cw * .95, ch, red, org, push * 1.4);
-    cloud(-1, hor * .78, cw * .7, ch * .5, blu, gld, push * .7); cloud(1, hor * .75, cw * .75, ch * .55, red, org, push * .7);
+    cloud(-1, hor * .2, W * .37, ch, blu, gld, push); cloud(1, hor * .15, W * .38, ch, blu, gld, push * 1.1);
+    cloud(-1, hor * .47, W * .3, ch * .85, red, org, push * 1.2); cloud(1, hor * .44, W * .31, ch * .95, red, org, push * 1.2);
+    cloud(-1, hor * .71, W * (tall ? .12 : .18), ch * .5, blu, gld, push * .7); cloud(1, hor * .72, W * (tall ? .11 : .17), ch * .5, blu, gld, push * .7);
+    cloud(-1, hor * .84, W * .25, ch * .5, red, org, push * .8); cloud(1, hor * .83, W * .26, ch * .55, red, org, push * .8);
     var gl = g.createRadialGradient(cx, hor, 0, cx, hor, Math.max(W, H) * .42);
     gl.addColorStop(0, "rgba(255,244,190,.95)"); gl.addColorStop(.05, "rgba(255,196,92,.7)"); gl.addColorStop(.3, "rgba(242,110,40,.28)"); gl.addColorStop(1, "rgba(242,110,40,0)");
     g.fillStyle = gl; g.fillRect(0, 0, W, hor);
@@ -68,7 +84,7 @@
       }
     }
     var v = g.createLinearGradient(0, hor, 0, H); // near pages sink into the dark, as on the cover
-    v.addColorStop(0, "rgba(6,12,38," + .25 * dim + ")"); v.addColorStop(.5, "rgba(6,12,38," + (.1 + .4 * dim) + ")"); v.addColorStop(1, "rgba(6,12,38,.88)");
+    v.addColorStop(0, "rgba(6,12,38," + .25 * dim + ")"); v.addColorStop(.36, "rgba(6,12,38," + (.08 + .3 * dim) + ")"); v.addColorStop(.72, "rgba(6,12,38," + (.86 - .22 * dim) + ")"); v.addColorStop(1, "rgba(6,12,38,.97)");
     g.fillStyle = v; g.fillRect(0, hor, W, H - hor);
   }
   function frame(now) {
@@ -78,11 +94,11 @@
     g.font = "700 20px Archivo, 'Arial Narrow', sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
     draw(q, t);
     if (q !== last) {
-      last = q; // fly through the cover's sunset, then into the real one
+      last = q; // fly past the title, toward the sun
       var z = clamp(q / .95);
-      cover.style.transformOrigin = "50% 45.25%"; cover.style.transform = calm ? "none" : "scale(" + (1 + z * z * 7) + ")";
-      cover.style.opacity = 1 - ease(.45, .95, q); cta.style.opacity = 1 - ease(.05, .3, q);
-      gate.style.visibility = q > .97 ? "hidden" : "visible"; cta.style.visibility = q > .3 ? "hidden" : "inherit";
+      title.style.transformOrigin = "50% " + (sun0 - title.offsetTop) + "px"; title.style.transform = calm ? "none" : "scale(" + (1 + z * z * 2.6) + ")";
+      title.style.opacity = 1 - ease(.3, .85, q); foot.style.opacity = 1 - ease(.05, .35, q);
+      gate.style.visibility = q > .97 ? "hidden" : "visible"; foot.style.visibility = q > .35 ? "hidden" : "inherit";
       beats.forEach(function (b, i) {
         var p = q - .9 - i, o = ease(0, .22, p) * (i === beats.length - 1 ? 1 : 1 - ease(.8, 1, p));
         b.style.opacity = o; b.style.visibility = o ? "visible" : "hidden"; if (!calm) b.style.transform = "scale(" + (.94 + clamp(p) * .12) + ")";

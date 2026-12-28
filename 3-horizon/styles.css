@@ -5,8 +5,14 @@ canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
 main { position: relative; }
 .fly { position: relative; height: calc(8 * 80svh + 180svh); }
 .gate, .beats { position: fixed; inset: 0; }
-.gate { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; z-index: 2; }
-.gate .cover { height: min(68svh, 720px); width: auto; border-radius: 3px; box-shadow: 0 0 96px #f28a2e66; will-change: transform; }
+.gate { z-index: 2; text-align: center; }
+/* the title sits in the sky just above the sun, where the cover has it */
+h1 { position: absolute; left: 0; right: 0; bottom: 52%; color: #f8dfa6; font-weight: 500; text-transform: uppercase; will-change: transform, opacity; }
+h1 span { display: block; }
+h1 span:first-child { font-size: min(8.4vw, 8.4svh); line-height: 1.1; letter-spacing: .34em; margin-right: -.34em; }
+h1 span:last-child { font-size: min(18.5vw, 19svh); line-height: .86; letter-spacing: .1em; margin-right: -.1em; }
+.foot { position: absolute; left: 24px; right: 24px; bottom: max(24px, 4svh); display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.foot p { font-size: 1.5rem; line-height: 2rem; text-transform: uppercase; letter-spacing: .24em; margin-right: -.24em; color: #f8dfa6; }
 .order { font-weight: 600; font-size: 1.875rem; line-height: 2.25rem; padding: 12px 48px; border-radius: 999px; background: #ffe0a0; color: #2a0d04; box-shadow: 0 0 48px #f28a2eb3; transition: background .3s, box-shadow .3s; }
 .order:hover { background: #fff1cf; color: #2a0d04; box-shadow: 0 0 80px #f28a2e; }
 .gate .placeholder { background: #030817d9; border-radius: 4px; }
@@ -17,7 +23,8 @@ main { position: relative; }
 .author { position: relative; max-width: none; justify-content: center; background: #030817; box-shadow: 0 -64px 96px 32px #030817; }
 .author h2 { font-weight: 500; font-size: 3rem; line-height: 1; } .author > div:last-child { max-width: 560px; }
 footer { position: relative; background: #030817; }
+footer .cover { height: 400px; width: auto; border-radius: 3px; }
 @media (max-width: 800px) {
-  body { font-size: 1.25rem; line-height: 1.875rem; } .gate .cover { height: auto; max-height: 64svh; max-width: 82vw; }
+  body { font-size: 1.25rem; line-height: 1.875rem; } h1 { bottom: 54%; } .foot { gap: 16px; } .foot p { font-size: 1.125rem; line-height: 1.5rem; } footer .cover { height: 320px; }
   .beat p { font-size: 1.5rem; line-height: 2.125rem; } .beat h2, .beat.big p { font-size: 3rem; }
 }
