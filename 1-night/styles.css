@@ -1,0 +1,88 @@
+:root {
+  --night: #030817; --cream: #f6e3b8; --gold: #f3d9a0; --sunset: #f28a2e; --ember: #d9441c; --char: #150604;
+  --ease: cubic-bezier(.32,.72,0,1);
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--night); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { color: var(--cream); font: 500 1.5rem/1.5 "Cormorant Garamond", "Iowan Old Style", Palatino, Georgia, serif; overflow-x: hidden; }
+h1, h2 { font-weight: 500; text-wrap: balance; color: var(--gold); }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+a:hover { color: var(--sunset); }
+:focus-visible { outline: 2px solid var(--sunset); outline-offset: 4px; border-radius: 4px; }
+.skip { position: absolute; left: 16px; top: -64px; padding: 8px 12px; background: var(--cream); color: var(--night); z-index: 2; }
+.skip:focus { top: 16px; }
+
+.sky, .fire { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.sky {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' fill='%23fff3d6'%3E%3Ccircle cx='40' cy='62' r='1.1'/%3E%3Ccircle cx='131' cy='210' r='.7'/%3E%3Ccircle cx='212' cy='38' r='.8'/%3E%3Ccircle cx='298' cy='141' r='1.4'/%3E%3Ccircle cx='377' cy='74' r='.6'/%3E%3Ccircle cx='468' cy='189' r='.9'/%3E%3Ccircle cx='71' cy='338' r='.8'/%3E%3Ccircle cx='183' cy='402' r='1.2'/%3E%3Ccircle cx='262' cy='301' r='.6'/%3E%3Ccircle cx='344' cy='447' r='.9'/%3E%3Ccircle cx='421' cy='356' r='1.1'/%3E%3Ccircle cx='496' cy='481' r='.7'/%3E%3Ccircle cx='23' cy='489' r='.6'/%3E%3C/svg%3E"),
+    linear-gradient(#030817, #081231);
+}
+.fire {
+  opacity: 0; transition: opacity 1.2s var(--ease); overflow: hidden;
+  background: radial-gradient(120% 46% at 50% 104%, #f28a2e99 0, #d9441c80 32%, #6b180a66 62%, transparent 100%), var(--char);
+}
+.burning .fire { opacity: 1; }
+.fire i { position: absolute; bottom: -8px; width: 4px; height: 4px; border-radius: 50%; background: #ffb45c; animation: rise 7s linear infinite; animation-play-state: paused; }
+.burning .fire i { animation-play-state: running; }
+.fire i:nth-child(1){left:6%}.fire i:nth-child(2){left:17%;animation-delay:-3s}.fire i:nth-child(3){left:29%;animation-delay:-5.4s;scale:.6}
+.fire i:nth-child(4){left:41%;animation-delay:-1.3s;scale:.7}.fire i:nth-child(5){left:55%;animation-delay:-4.2s}.fire i:nth-child(6){left:66%;animation-delay:-6.1s;scale:.6}
+.fire i:nth-child(7){left:78%;animation-delay:-2.2s}.fire i:nth-child(8){left:88%;animation-delay:-4.9s;scale:.7}.fire i:nth-child(9){left:95%;animation-delay:-.6s}
+@keyframes rise { to { transform: translate(32px, -80vh); opacity: 0; } }
+
+.hero { min-height: 100svh; display: flex; align-items: center; justify-content: center; gap: 96px; padding: 48px; }
+.cover { display: block; height: min(calc(100svh - 96px), 800px); width: auto; border-radius: 4px; box-shadow: 0 24px 96px #f28a2e40, 0 0 0 1px #f3d9a01f; }
+h1 { font-size: 6rem; line-height: 1; max-width: 4em; }
+.by { margin: 16px 0 40px; }
+.cta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.order {
+  display: inline-block; padding: 12px 40px; border: 0; border-radius: 6px; cursor: pointer;
+  font: 600 1.5rem/2rem "Cormorant Garamond", Palatino, Georgia, serif; text-decoration: none;
+  color: #1c0802; background: var(--sunset); box-shadow: 0 0 40px #f28a2e80;
+  transition: background .3s var(--ease), box-shadow .3s var(--ease), transform .3s var(--ease);
+}
+.order:hover { color: #1c0802; background: #ffa650; box-shadow: 0 0 64px #f28a2eb3; }
+.order:active { transform: scale(.98); }
+.order:disabled { cursor: not-allowed; }
+.placeholder { display: inline-block; padding: 4px 12px; border: 1px dashed #f3d9a099; border-radius: 4px; font-size: 1.125rem; line-height: 1.75rem; color: var(--gold); }
+
+.story { max-width: 688px; margin: 0 auto; padding: 96px 24px; text-align: center; }
+.story h2 { font-size: 4.5rem; line-height: 1; margin-bottom: 64px; }
+.story p + p { margin-top: 32px; }
+.cracks { padding: 40vh 0 24vh; }
+.turn { font-size: 2.25rem; line-height: 2.5rem; }
+.cracks .turn:first-child { margin-bottom: 64px; }
+.cracks .turn:last-child { margin-top: 64px; }
+
+.author { max-width: 880px; margin: 0 auto; padding: 96px 24px; display: flex; gap: 64px; align-items: center; }
+.author h2 { font-size: 3rem; line-height: 1; margin-bottom: 24px; }
+.portrait { display: flex; align-items: center; justify-content: center; text-align: center; width: 240px; height: 300px; object-fit: cover; border-radius: 4px; }
+
+footer { padding: 64px 24px 96px; display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; }
+footer .cta { align-items: center; }
+footer ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 32px; }
+footer a:not(.order) { display: inline-block; padding: 8px 0; overflow-wrap: anywhere; }
+
+@media (max-width: 800px) {
+  body { font-size: 1.25rem; }
+  .hero { flex-direction: column; gap: 24px; padding: 24px 24px 32px; text-align: center; }
+  .cover { height: auto; width: auto; max-width: 100%; max-height: calc(100svh - 288px); min-height: 240px; }
+  h1 { font-size: 3rem; max-width: none; }
+  .by { margin: 4px 0 16px; }
+  .cta { align-items: center; gap: 8px; }
+  .story h2 { font-size: 3rem; margin-bottom: 48px; }
+  .turn { font-size: 1.875rem; line-height: 2.25rem; }
+  .author h2 { font-size: 2.25rem; line-height: 2.5rem; }
+  .author { flex-direction: column; gap: 32px; text-align: center; }
+}
+/* phones held sideways: cover beside the button so both stay on screen */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { flex-direction: row; gap: 48px; padding: 16px 24px; }
+  .cover { height: calc(100svh - 32px); max-height: none; min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fire, .order { transition: none; }
+  .fire i { display: none; }
+}
